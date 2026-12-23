@@ -3,7 +3,7 @@
 #  MONAI Platform — Install 3D Slicer + MONAI Label Plugin
 #
 #  Downloads and installs 3D Slicer (an open-source medical
-#  image viewer and analysis platform) to ~/slicer/.  Creates
+#  image viewer and analysis platform) to ~/apps/slicer/.  Creates
 #  both a desktop launcher (GNOME/KDE) and a shell command
 #  (slicer3d) for convenient access.
 #
@@ -19,7 +19,7 @@ set -e
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
-SLICER_DIR="${HOME}/slicer"
+SLICER_DIR="${HOME}/apps/slicer"
 
 RED='\033[0;31m'; GREEN='\033[0;32m'; YELLOW='\033[1;33m'
 CYAN='\033[0;36m'; BOLD='\033[1m'; NC='\033[0m'
@@ -31,7 +31,7 @@ header() { echo -e "\n${BOLD}${CYAN}══ $* ══${NC}"; }
 
 # Latest stable release from download.slicer.org (override: SLICER_VERSION=5.10 …).
 # Re-running the script upgrades to a newer release; older versions are kept in
-# ~/slicer/ and can be deleted by hand. Extensions must be reinstalled per version.
+# ~/apps/slicer/ and can be deleted by hand. Extensions must be reinstalled per version.
 QUERY="os=linux&stability=release"
 [ -n "${SLICER_VERSION:-}" ] && QUERY="${QUERY}&version=${SLICER_VERSION}"
 META=$(curl -sf -m 30 "https://download.slicer.org/find?${QUERY}") \
@@ -67,7 +67,7 @@ else
     [ -n "$INSTALLED" ] && info "Previous version ${INSTALLED} kept in ${SLICER_DIR} — delete it when no longer needed."
 fi
 
-# ~/slicer/current → newest installed version; launchers use it, so later upgrades
+# ~/apps/slicer/current → newest installed version; launchers use it, so later upgrades
 # need no sudo and no launcher changes.
 ln -sfn "Slicer-${SLICER_VERSION}-linux-amd64" "${SLICER_DIR}/current"
 SLICER_BIN="${SLICER_DIR}/current/Slicer"

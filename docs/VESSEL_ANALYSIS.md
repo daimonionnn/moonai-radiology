@@ -74,10 +74,10 @@ affine. A crop keeps vesselFM fast and reduces false positives.
 One-time setup (PyTorch from the cu128 index for Blackwell GPUs):
 
 ```bash
-git clone https://github.com/bwittmann/vesselFM ~/tools/vesselFM
+git clone https://github.com/bwittmann/vesselFM ~/apps/vesselFM
 uv venv -p 3.11 ~/.venvs/vesselfm
 VIRTUAL_ENV=~/.venvs/vesselfm uv pip install torch --index-url https://download.pytorch.org/whl/cu128
-grep -v -E '^(torch|pylibtiff|wandb|gpustat)' ~/tools/vesselFM/requirements.txt > /tmp/vfm_req.txt
+grep -v -E '^(torch|pylibtiff|wandb|gpustat)' ~/apps/vesselFM/requirements.txt > /tmp/vfm_req.txt
 VIRTUAL_ENV=~/.venvs/vesselfm uv pip install -r /tmp/vfm_req.txt
 ```
 
@@ -86,7 +86,7 @@ Run (input folder must contain `.nii.gz` files; weights download from Hugging Fa
 
 ```bash
 # clip CT to a vessel-friendly window first, e.g. HU [-100, 500], into $W/vfm_in/
-cd ~/tools/vesselFM
+cd ~/apps/vesselFM
 PYTHONPATH=$PWD ~/.venvs/vesselfm/bin/python vesselfm/seg/inference.py \
     image_path=$W/vfm_in output_folder=$W/vfm_out ckpt_path=null \
     'tta.scales=[0.5,1,1.5]' post.apply=true

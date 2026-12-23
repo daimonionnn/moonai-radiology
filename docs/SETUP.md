@@ -125,7 +125,7 @@ Verify everything is running:
 ./scripts/install-slicer.sh
 ```
 
-This downloads 3D Slicer 5.10.0 to `~/slicer/` and creates a desktop launcher.
+This downloads 3D Slicer 5.10.0 to `~/apps/slicer/` and creates a desktop launcher.
 
 ### Install MONAI Label Plugin (Extension Manager — recommended)
 

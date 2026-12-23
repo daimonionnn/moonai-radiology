@@ -166,7 +166,7 @@ scripts/stop.sh / scripts/restart.sh — compose down/restart with optional serv
 scripts/status.sh — container health, GPU usage (nvidia-smi), port availability
 scripts/logs.sh — docker compose logs -f [service] with color
 scripts/switch-app.sh — update .env MONAILABEL_APP and restart just the monailabel container
-scripts/install-slicer.sh — download 3D Slicer 5.x tarball to ~/slicer/, create desktop launcher, print MONAI Label plugin install instructions
+scripts/install-slicer.sh — download 3D Slicer 5.x tarball to ~/apps/slicer/, create desktop launcher, print MONAI Label plugin install instructions
 scripts/run-inference.sh — example cURL wrapper: POST a DICOM to MONAI Label /infer/{model}, display JSON findings, optionally POST to LM Studio at localhost:1234 for report generation
 9. LLM Integration — docs/LLM_INTEGRATION.md + helper script
 

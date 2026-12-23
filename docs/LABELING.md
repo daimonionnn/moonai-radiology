@@ -22,7 +22,7 @@ The workflow:
 ./scripts/install-slicer.sh
 ```
 
-Downloads 3D Slicer 5.10.0 (~1 GB) to `~/slicer/`, creates a `/usr/local/bin/slicer3d` launcher
+Downloads 3D Slicer 5.10.0 (~1 GB) to `~/apps/slicer/`, creates a `/usr/local/bin/slicer3d` launcher
 and a desktop shortcut. Then install the **MONAILabel** extension inside Slicer:
 
 1. Open Slicer: `slicer3d`

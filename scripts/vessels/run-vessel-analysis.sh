@@ -9,10 +9,10 @@
 #
 #  Setup (one time):
 #    TotalSegmentator venv — see scripts/inference/run-totalseg.sh header
-#    git clone https://github.com/bwittmann/vesselFM ~/tools/vesselFM
+#    git clone https://github.com/bwittmann/vesselFM ~/apps/vesselFM
 #    uv venv -p 3.11 ~/.venvs/vesselfm
 #    VIRTUAL_ENV=~/.venvs/vesselfm uv pip install torch --index-url https://download.pytorch.org/whl/cu128
-#    grep -v -E '^(torch|pylibtiff|wandb|gpustat)' ~/tools/vesselFM/requirements.txt > /tmp/vfm_req.txt
+#    grep -v -E '^(torch|pylibtiff|wandb|gpustat)' ~/apps/vesselFM/requirements.txt > /tmp/vfm_req.txt
 #    VIRTUAL_ENV=~/.venvs/vesselfm uv pip install -r /tmp/vfm_req.txt
 #
 #  Usage:
@@ -23,7 +23,7 @@
 #  Env:
 #    TOTALSEG_VENV  (default ~/.venvs/totalseg)
 #    VESSELFM_VENV  (default ~/.venvs/vesselfm)
-#    VESSELFM_DIR   (default ~/tools/vesselFM)
+#    VESSELFM_DIR   (default ~/apps/vesselFM)
 # ============================================================
 set -euo pipefail
 
@@ -31,7 +31,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_ROOT="$(cd "${SCRIPT_DIR}/../.." && pwd)"
 TOTALSEG_VENV="${TOTALSEG_VENV:-$HOME/.venvs/totalseg}"
 VESSELFM_VENV="${VESSELFM_VENV:-$HOME/.venvs/vesselfm}"
-VESSELFM_DIR="${VESSELFM_DIR:-$HOME/tools/vesselFM}"
+VESSELFM_DIR="${VESSELFM_DIR:-$HOME/apps/vesselFM}"
 PYBIN="${TOTALSEG_VENV}/bin/python"
 TSBIN="${TOTALSEG_VENV}/bin/TotalSegmentator"
 

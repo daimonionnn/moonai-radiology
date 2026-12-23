@@ -78,3 +78,6 @@ Thumbs.db
 
 # ── Ad-hoc local scratch scripts ─────────────────────
 test_script*.py
+
+# Private notes
+BACKLOG.md

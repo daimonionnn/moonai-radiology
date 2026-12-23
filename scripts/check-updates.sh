@@ -69,13 +69,13 @@ def venv_version(venv, pkg):
 
 
 # ── 3D Slicer ─────────────────────────────────────────────────
-cur = HOME / "slicer" / "current"
+cur = HOME / "apps" / "slicer" / "current"
 inst = None
 if cur.exists():
     m = re.search(r"Slicer-(.+)-linux-amd64", os.path.realpath(cur))
     inst = m.group(1) if m else None
 else:
-    vs = sorted((p.name for p in (HOME / "slicer").glob("Slicer-*-linux-amd64")), key=vkey)
+    vs = sorted((p.name for p in (HOME / "apps" / "slicer").glob("Slicer-*-linux-amd64")), key=vkey)
     inst = re.search(r"Slicer-(.+)-linux-amd64", vs[-1]).group(1) if vs else None
 d = get_json("https://download.slicer.org/find?os=linux&stability=release")
 add("3D Slicer", inst, d and d.get("version"), "./scripts/install-slicer.sh  (then ./scripts/oncology/setup-slicer.sh)")
@@ -116,14 +116,14 @@ for venv, pkg, how in (("totalseg", "TotalSegmentator", "VIRTUAL_ENV=~/.venvs/to
     add(f"{pkg} (~/.venvs/{venv})", venv_version(venv, pkg), pypi_latest(pkg), how)
 
 # ── vesselFM (git checkout) ───────────────────────────────────
-vfm = HOME / "tools" / "vesselFM"
+vfm = HOME / "apps" / "vesselFM"
 if (vfm / ".git").exists():
     run("git", "-C", str(vfm), "fetch", "-q")
     behind = run("git", "-C", str(vfm), "rev-list", "--count", "HEAD..@{u}")
     head = run("git", "-C", str(vfm), "log", "-1", "--format=%h %cd", "--date=short")
     rows.append(("vesselFM (git)", head, f"{behind or '?'} commit(s) behind",
                  "UPDATE" if behind and behind != "0" else "up to date",
-                 "git -C ~/tools/vesselFM pull" if behind and behind != "0" else ""))
+                 "git -C ~/apps/vesselFM pull" if behind and behind != "0" else ""))
 
 # ── MONAI Model Zoo bundles ───────────────────────────────────
 # A newer bundle may require a newer MONAI than the image has — then it is not offered.

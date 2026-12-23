@@ -11,6 +11,19 @@ before use — several are CC BY-NC(-SA), and ULS+, PI-CAI, PanDx and the `brats
 containers state none. **Every new model:** run it silently on 50–200 local
 retrospective cases and compare with the radiologists' reports before any study use.
 
+**Text-only models** (report LLMs, differential-diagnosis helpers — anything that
+takes findings as words rather than pixels) cannot be validated with Dice or a
+segmentation overlay, so the 50–200-case rule takes a different shape: feed them
+the **same** findings text we already produced for those cases, then score the
+output against the radiologist on margins our pipeline computes in code, not on
+wording — did it flag the organ that was actually abnormal, did the differential
+contain the confirmed diagnosis, did it invent a finding that is not in the input.
+Report a **calibration curve** (stated confidence vs. hit rate) next to accuracy,
+and count **confidently wrong** separately from **wrong** — a text model that says
+"cannot determine" is harmless, one that is certain and wrong is not. Any such
+model stays behind an explicit "unverified AI suggestion" heading with its own
+confidence shown, never blended into IMPRESSION.
+
 ---
 
 ## P1 — Oncology models and tools
@@ -80,6 +93,16 @@ The core gap: measure any lesion with one click and follow it over time (RECIST)
 - [ ] Extend `config/prompts/glossary.json` as Slovak/Czech reports reveal wrong terms.
 - [ ] Central-European organ-volume reference cohort (kidney references are
       Japanese, J-MID; liver Korean).
+- [ ] **RaDaR-32B as a differential-diagnosis layer on top of the report**
+      (`sczzz/RaDaR-32B`, Apache-2.0, Nature Medicine 2026-12-09): text-in →
+      top-5 differential for the "unverified AI suggestion" section. Not an
+      imaging model — it consumes our findings text as free narrative, never
+      codes. Measure **calibration**, not just accuracy: in its own RCT the
+      assisted arm was more accurate (+21.44 pp) but 2.4× more often confidently
+      wrong (65.9 % vs 27.1 %). Fits on the RTX PRO 6000 (~64 GB bf16 / ~20 GB
+      4-bit). Validation per the text-only rule at the top of this file — score
+      organ flags / differential containment / hallucinated findings against the
+      radiologist, plus a calibration curve.
 
 ## P4 — Data protection and validation
 
